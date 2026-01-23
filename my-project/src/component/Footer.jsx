@@ -1,82 +1,101 @@
-import React from 'react'
-import { FaTwitter } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { FaYoutube } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa6";
+import { useId, useState } from 'react';
+import { FaFacebook, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { FaLinkedin } from 'react-icons/fa6';
 
 export default function Footer() {
-    return (
-        <>
-            <div className='bg-[#45595B] pt-[3em]'>
-                <div className='px-[10%]'>
-                    <div className='flex justify-between align-middle items-center border-b-2 border-b-yellow-500 pb-[14px]'>
-                        <div><h1 className='text-[2.5em] font-bold text-[#81C408]'>Fruitables</h1>
-                            <p className='text-yellow-500 text-[18px]'>Fresh products</p>
-                        </div>
+  const emailId = useId();
+  const [email, setEmail] = useState('');
+  const [subscribedMsg, setSubscribedMsg] = useState('');
 
-                        <div>
-                            <input type="email" name="" id="" />
-                        </div>
+  const handleSubscribe = (event) => {
+    event.preventDefault();
+    if (!email.includes('@')) {
+      setSubscribedMsg('Please enter a valid email address.');
+      return;
+    }
+    setSubscribedMsg('Subscribed to weekly produce updates.');
+    setEmail('');
+  };
 
-                        <div className='flex gap-4'>
-                            <FaTwitter size={30} className='text-yellow-500 border-2 border-yellow-500' />
-                            <FaFacebook />
-                            <FaYoutube />
-                            <FaLinkedin />
-                        </div>
-                    </div>
+  return (
+    <footer className="bg-[#45595B] pt-[3em] text-white">
+      <div className="px-[10%]">
+        <div className="flex flex-wrap justify-between items-center gap-4 border-b-2 border-b-yellow-500 pb-[14px]">
+          <div>
+            <h2 className="text-[2em] font-bold text-[#81C408]">Fruitables</h2>
+            <p className="text-yellow-400 text-[16px]">Fresh organic groceries</p>
+          </div>
 
-                    <div className='grid grid-cols-4 pt-[20px] gap-4'>
-                        <div>
-                            <h1 className='text-white text-[1.5em]'>Why People Like us!</h1>
-                            <p className='text-[#A2A89B] text-[17px] leading-[1.5em] pt-[10px]'>typesetting, remaining essentially unchanged. It was popularised in the 1960s with the like Aldus PageMaker including of Lorem Ipsum.</p>
-                            <button className='text-[#81C408] px-8 py-2 rounded-[50px] border-2 border-yellow-500 mt-[30px]'>Read More</button>
-                        </div>
-                        <div>
-                            <h1 className='text-white text-[1.5em]'>Shop Info</h1>
-                            <ul className='flex flex-col gap-2 text-[#A2A89B] mt-2 text-[16px]'>
-                                <li>About Us</li>
-                                <li>Contact Us</li>
-                                <li>Privacy Policy</li>
-                                <li>Terms & Condition</li>
-                                <li>Return Policy</li>
-                                <li>Faq & Help</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h1 className='text-white text-[1.5em]'>Account</h1>
-                            <ul className='flex flex-col gap-2 text-[#A2A89B] mt-2 text-[16px]'>
-                                <li>My Account</li>
-                                <li>Shop Details</li>
-                                <li>Shopping Cart</li>
-                                <li>Wishlist</li>
-                                <li>Return Policy</li>
-                                <li>Faq & Help</li>
-                            </ul>
-                        </div>
+          <form onSubmit={handleSubscribe} className="flex flex-wrap items-center gap-2">
+            <label htmlFor={emailId} className="sr-only">
+              Subscribe to newsletter
+            </label>
+            <input
+              id={emailId}
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Your email for weekly deals"
+              className="rounded-full bg-white px-4 py-2 text-sm text-slate-900"
+              required
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-[#81C408] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6da706]"
+            >
+              Subscribe
+            </button>
+          </form>
 
-                        <div>
-                            <h1 className='text-white text-[1.5em]'>Contact</h1>
-                            <ul className='flex flex-col gap-2 text-[#A2A89B] mt-2 text-[16px]'>
-                                <li>Address: 1429 Netus Rd, NY 48247</li>
-                                <li>Email: Example@gmail.com</li>
-                                <li>Phone: +0123 4567 8910</li>
-                                <li>Payment Accepted</li>
-                                <li><img src="https://themewagon.github.io/fruitables/img/payment.png" alt="" className='mt-[10px]' /></li>
-                            </ul>
-                        </div>
-                    </div>
+          <div className="flex gap-4 text-yellow-400" aria-label="Social links">
+            <FaTwitter size={22} aria-hidden="true" />
+            <FaFacebook size={22} aria-hidden="true" />
+            <FaYoutube size={22} aria-hidden="true" />
+            <FaLinkedin size={22} aria-hidden="true" />
+          </div>
+        </div>
 
-                    <div className='text-white flex justify-between mt-[50px]'>
-                        <div>
-                            <a href="" className='text-[#81C408] text-[20px]'>Your Site Name,<span className='text-white'>All right reserved.</span></a>
-                        </div>
-                        <div>
-                            <p className='text-[20px]'>Designed By <a href="" className='text-[#81C408]'>HTML Codex</a> Distributed By <a href="" className='text-[#81C408]'>ThemeWagon</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    )
+        {subscribedMsg ? (
+          <p role="status" className="mt-2 text-xs text-yellow-300">
+            {subscribedMsg}
+          </p>
+        ) : null}
+
+        <div className="grid grid-cols-1 gap-6 pt-[24px] pb-[32px] sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h3 className="text-lg font-semibold">Why People Like Us</h3>
+            <p className="pt-2 text-sm leading-relaxed text-[#A2A89B]">
+              Farm-direct seasonal fruits, crisp vegetables, and same-day doorstep delivery.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Shop Info</h3>
+            <ul className="mt-2 flex flex-col gap-1.5 text-sm text-[#A2A89B]">
+              <li>About Us</li>
+              <li>Contact Us</li>
+              <li>Privacy Policy</li>
+              <li>Return Policy</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Account</h3>
+            <ul className="mt-2 flex flex-col gap-1.5 text-sm text-[#A2A89B]">
+              <li>My Account</li>
+              <li>Shopping Basket</li>
+              <li>Wishlist</li>
+              <li>Order History</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Contact</h3>
+            <ul className="mt-2 flex flex-col gap-1.5 text-sm text-[#A2A89B]">
+              <li>Address: 123 Green Street</li>
+              <li>Email: support@fruitables.example</li>
+              <li>Hours: Daily 7am – 10pm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }
