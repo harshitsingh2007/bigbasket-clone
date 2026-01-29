@@ -4,13 +4,13 @@ import { CiStar } from "react-icons/ci";
 export default function MainPage() {
     const products = [
       {
-        name: 'Parsely',
+        name: 'Parsley',
         price: '4.99',
         image: 'https://www.collinsdictionary.com/images/full/parsley_111510950.jpg',
       },
       {
-        name: 'Parsely',
-        price: '4.99',
+        name: 'Tomatoes',
+        price: '3.49',
         image: 'https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg',
       },
       {
