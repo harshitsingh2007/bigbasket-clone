@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #81c408;
+  outline-offset: 2px;
+}
